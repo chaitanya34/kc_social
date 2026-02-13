@@ -1,6 +1,7 @@
 package main
 
 import (
+	"gin-tutorial/internal/store"
 	"net/http"
 	"time"
 
@@ -16,6 +17,7 @@ type config struct {
 
 type application struct {
 	config config
+	store  store.Storage
 }
 
 func (app *application) mountRoutes() *gin.Engine {
