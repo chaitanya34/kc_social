@@ -1,0 +1,3 @@
+ALTER TABLE 
+    posts
+ADD CONSTRAINT fk_auther  FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE;

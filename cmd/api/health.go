@@ -1,9 +1,15 @@
 package main
 
-import "github.com/gin-gonic/gin"
+import (
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+)
 
 func healthCheckHandler(c *gin.Context) {
-	c.JSON(200, gin.H{
-		"status": "available",
-	})
+
+	data := map[string]string{
+		"status": "ok",
+	}
+	WriteJSONResponse(c, http.StatusOK, data)
 }

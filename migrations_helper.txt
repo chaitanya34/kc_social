@@ -1,0 +1,9 @@
+migrate create -seq -ext sql -dir ./cmd/migrate/migrations create_users
+
+to run migrations ->
+migrate -path=./cmd/migrate/migrations -database="postgres://admin:12345@localhost:5432/social?sslmode=disable" up
+
+
+migrate -path=./cmd/migrate/migrations -database="postgres://admin:12345@localhost:5432/social?sslmode=disable" up
+error: Dirty database version 2. Fix and force version.
+chaitanya@sp-chaitanya-k-laptop:~/ps_work/gin_main$ migrate -path=./cmd/migrate/migrations -database="postgres://admin:12345@localhost:5432/social?sslmode=disable" force 2

@@ -3,14 +3,15 @@ package store
 import (
 	"context"
 	"database/sql"
+	"gin-tutorial/internal/models"
 )
 
 type Storage struct {
 	Posts interface {
-		Create(context.Context) error
+		Create(context.Context, models.Post) error
 	}
 	Users interface {
-		Create(context.Context) error
+		Create(context.Context, models.User) error
 	}
 }
 
